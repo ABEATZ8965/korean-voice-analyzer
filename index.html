@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>한국어 목소리 분석기 Netlify v9.8 Evidence Aware</title>
+  <meta name="description" content="무료 브라우저 기반 한국어 음성 전달 지표 분석기" />
+  <link rel="stylesheet" href="./styles.css?v=9.8" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>🎙️ 한국어 음성 전달 지표 분석기</h1>
+      <p>Netlify v9.8 Evidence Aware · 초안정 / 균형 / 정밀 분석</p>
+    </div>
+    <span class="badge">무료 브라우저 분석</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel notice">
+      <h2>사용 안내</h2>
+      <p>분석은 접속한 브라우저에서 무료로 처리됩니다. 모바일에서는 최신 Chrome 또는 Safari를 사용하고, 분석이 끝날 때까지 화면을 켠 채 이 페이지를 유지하세요.</p>
+      <p class="hint">점수는 음량·쉼·속도·피치 등 측정 지표가 기준 범위에 들어온 정도입니다. 실제 성대 건강, 발성기관 상태, 청중 선호도를 진단하거나 백분율로 나타내지 않습니다.</p>
+      <p class="hint">v9.8 점수는 v9.7·v9.6.x와 직접 비교할 수 없습니다. 이전 녹음과 비교할 때는 같은 기기·마이크 거리·공간·분석 모드를 사용하세요.</p>
+    </section>
+
+    <section class="panel">
+      <h2>1. 음성 입력</h2>
+      <p class="hint">긴 파일이나 모바일에서는 균형 모드를 먼저 권장합니다. 실패하거나 발열이 크면 초안정 모드를 사용하세요.</p>
+      <input id="audioFile" type="file" accept="audio/*" />
+      <audio id="audioPlayer" controls></audio>
+      <p id="fileInfo" class="statusText"></p>
+      <p id="codecStatus" class="statusText"></p>
+    </section>
+
+    <section class="panel">
+      <h2>2. 분석 모드</h2>
+      <div class="modeGrid">
+        <label class="modeCard">
+          <input type="radio" name="mode" value="safe" checked />
+          <strong>초안정 모드</strong>
+          <span>장시간 8,000Hz. 긴 파일에서는 피치를 제외해 멈춤을 최소화.</span>
+        </label>
+        <label class="modeCard">
+          <input type="radio" name="mode" value="balanced" />
+          <strong>균형 모드</strong>
+          <span>장시간 11,025Hz. 전체 구간에서 제한된 피치 표본 분석.</span>
+        </label>
+        <label class="modeCard">
+          <input type="radio" name="mode" value="precise" />
+          <strong>정밀 모드</strong>
+          <span>장시간 16,000Hz. 더 촘촘한 피치 표본을 포함한 브라우저판 최대치.</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. 수동 전사문 / 실제 원고</h2>
+      <p class="hint">요약본이 아니라 실제 말한 내용에 가까운 전사문을 넣어야 합니다. 문장 앞에 [00:00] 형식의 시각을 넣을 수 있습니다. 문장 끝은 음절 비례로만 추정되며 실제 음성과 정렬하지 않습니다.</p>
+      <textarea id="transcript" placeholder="[도입]
+[00:00] 오늘 본문은 우리에게 교회가 무엇인지 다시 보여줍니다.
+
+[본문 설명]
+[01:20] 바울은 여기서 교회의 정체성을 먼저 말합니다.
+
+[적용]
+[04:10] 그러므로 우리는 문제 속에서도 교회의 정체성을 붙들어야 합니다."></textarea>
+    </section>
+
+    <section class="panel actions">
+      <button id="analyzeBtn" type="button" class="primary">분석하기</button>
+      <button id="cancelBtn" type="button" disabled>분석 취소</button>
+      <button id="clearBtn" type="button">초기화</button>
+    </section>
+
+    <section class="panel">
+      <h2>진행 상황</h2>
+      <div class="progressOuter"><div id="progressBar" class="progressInner"></div></div>
+      <p id="busy" class="statusText">대기 중</p>
+    </section>
+
+    <section id="resultSection" class="hidden">
+      <section class="panel notice">
+        <h2>결과 해석 범위</h2>
+        <p><strong>직접 계산:</strong> 녹음 음량·클리핑·전사문 빈도</p>
+        <p><strong>조건부 추정:</strong> 쉼·발화 시간·전사문 기반 속도·발화 길이</p>
+        <p><strong>간접 추정:</strong> 억양 폭·문장 끝 음량·청취 용이성·피로 신호</p>
+        <p><strong>평가하지 않음:</strong> 성대 건강·압박/숨샘·공명·발음 명료도·의미에 맞는 강조·실제 청중 선호도</p>
+      </section>
+
+      <section class="scoreGrid">
+        <div class="scoreCard"><span>측정 지표 기준 적합도</span><strong id="scoreOverall">-</strong><em id="labelOverall">-</em></div>
+        <div class="scoreCard"><span>음량·신호 안정성</span><strong id="scoreStability">-</strong><em id="labelStability">-</em></div>
+        <div class="scoreCard"><span>청취 용이성 추정</span><strong id="scoreComfort">-</strong><em id="labelComfort">-</em></div>
+        <div class="scoreCard"><span>한국어 전달 지표</span><strong id="scoreDelivery">-</strong><em id="labelDelivery">-</em></div>
+        <div class="scoreCard"><span>코칭 신호 적합도</span><strong id="scoreCoaching">-</strong><em id="labelCoaching">-</em></div>
+        <div class="scoreCard"><span>청취 피로 신호 추정</span><strong id="scoreFatigue">-</strong><em>낮을수록 양호</em></div>
+      </section>
+
+      <section class="panel">
+        <h2>점수 프로필</h2>
+        <canvas id="radarCanvas" width="700" height="520"></canvas>
+      </section>
+
+      <section class="panel">
+        <h2>분석 조건</h2>
+        <p class="hint">같은 입력·버전·모드·샘플레이트·디코딩 환경에서 비교하세요. ID 일치만으로 재현성이 검증되지는 않습니다.</p>
+        <div id="reproTable"></div>
+      </section>
+
+      <section class="twoCols">
+        <div class="panel">
+          <h2>기준 안에 들어온 측정 신호</h2>
+          <ul id="strengthList" class="goodList"></ul>
+        </div>
+        <div class="panel">
+          <h2>확인하면 좋은 측정 신호</h2>
+          <ul id="weakList" class="warnList"></ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>우선 확인·훈련 과제</h2>
+        <div id="priorityTable"></div>
+      </section>
+
+      <section class="panel">
+        <h2>직접 들어볼 후보</h2>
+        <p class="hint">문장 끝 시각은 음절 비례 추정입니다. 문장·발화 끝 음량 변화는 점수와 자동 훈련에서 제외하고, 실제 어미가 들리는지 직접 확인합니다.</p>
+        <div id="listeningTable"></div>
+        <p id="listeningStatus" class="statusText" aria-live="polite"></p>
+      </section>
+
+      <section class="panel">
+        <h2>세부 지표</h2>
+        <div id="metricTable"></div>
+      </section>
+
+      <section class="panel">
+        <h2>그래프</h2>
+        <div class="canvasGrid">
+          <div><h3>음량 변화</h3><canvas id="loudnessCanvas" width="900" height="280"></canvas></div>
+          <div><h3>보정 피치 변화 근사</h3><canvas id="pitchCanvas" width="900" height="280"></canvas></div>
+          <div><h3>측정 후보 구간</h3><canvas id="problemCanvas" width="900" height="280"></canvas></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>발화 구간 분석</h2>
+        <div id="segmentTable"></div>
+      </section>
+
+      <section class="panel">
+        <h2>쉼 분석</h2>
+        <div id="pauseTable"></div>
+      </section>
+
+      <section class="panel">
+        <h2>수동 전사문 분석</h2>
+        <div class="tabs">
+          <button class="tabBtn active" data-tab="sentenceTab">문장별</button>
+          <button class="tabBtn" data-tab="sectionTab">구간별</button>
+          <button class="tabBtn" data-tab="fillerTab">습관어</button>
+        </div>
+        <div id="sentenceTab" class="tabPanel"></div>
+        <div id="sectionTab" class="tabPanel hidden"></div>
+        <div id="fillerTab" class="tabPanel hidden"></div>
+      </section>
+
+      <section class="panel">
+        <h2>직접 청취 확인 — 선택 입력</h2>
+        <p class="hint">자동 분석이 측정하지 못하는 영역입니다. 녹음을 직접 들은 사람의 평가를 입력하면 보고서에 별도 기록되며 자동점수에는 반영되지 않습니다.</p>
+        <div class="reviewGrid">
+          <label>실제 듣기 편안함<select id="humanComfort"><option value="">미입력</option><option value="1">1 매우 낮음</option><option value="2">2 낮음</option><option value="3">3 보통</option><option value="4">4 높음</option><option value="5">5 매우 높음</option></select></label>
+          <label>발음 명료도<select id="humanClarity"><option value="">미입력</option><option value="1">1 매우 낮음</option><option value="2">2 낮음</option><option value="3">3 보통</option><option value="4">4 높음</option><option value="5">5 매우 높음</option></select></label>
+          <label>억양 자연스러움<select id="humanIntonation"><option value="">미입력</option><option value="1">1 매우 낮음</option><option value="2">2 낮음</option><option value="3">3 보통</option><option value="4">4 높음</option><option value="5">5 매우 높음</option></select></label>
+          <label>목소리 힘·안정감<select id="humanVoiceStability"><option value="">미입력</option><option value="1">1 매우 낮음</option><option value="2">2 낮음</option><option value="3">3 보통</option><option value="4">4 높음</option><option value="5">5 매우 높음</option></select></label>
+          <label>장시간 청취 피로가 적음<select id="humanLowFatigue"><option value="">미입력</option><option value="1">1 매우 낮음</option><option value="2">2 낮음</option><option value="3">3 보통</option><option value="4">4 높음</option><option value="5">5 매우 높음</option></select></label>
+        </div>
+        <label class="reviewNote">청취 메모<textarea id="humanReviewNote" placeholder="예: 문장 끝은 잘 들리지만 설명 구간의 억양이 조금 과하게 느껴짐"></textarea></label>
+      </section>
+
+      <section class="panel">
+        <h2>보고서</h2>
+        <button id="downloadReportBtn" type="button">Markdown 보고서 다운로드</button>
+        <pre id="reportBox"></pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="./app.js?v=9.8"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;background:#f6f7fb;color:#172033}
+.topbar{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:28px 34px;background:#111827;color:white}
+.topbar h1{margin:0 0 8px;font-size:26px}
+.topbar p{margin:0;color:#cbd5e1}
+.badge{border:1px solid #334155;border-radius:999px;padding:8px 12px;color:#dbeafe;background:#1f2937;white-space:nowrap}
+.layout{max-width:1180px;margin:0 auto;padding:26px}
+.panel{background:white;border:1px solid #e5e7eb;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 8px 24px rgba(15,23,42,.04)}
+.warning{border-color:#fed7aa;background:#fff7ed}
+.panel h2{margin:0 0 10px;font-size:20px}
+.hint{color:#64748b;margin:0 0 14px;line-height:1.6}
+input[type=file]{display:block;margin:12px 0}
+audio{width:100%;margin-top:10px}
+textarea{width:100%;min-height:230px;resize:vertical;border:1px solid #cbd5e1;border-radius:14px;padding:14px;font-size:15px;line-height:1.6;font-family:inherit}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button{border:1px solid #cbd5e1;background:white;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;color:#1f2937}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:#2563eb;color:white;border-color:#2563eb}
+.primary:hover{background:#1d4ed8}
+.statusText{color:#64748b;font-size:14px;line-height:1.6}
+.hidden{display:none!important}
+.progressOuter{width:100%;height:14px;border-radius:999px;background:#e5e7eb;overflow:hidden}
+.progressInner{height:100%;width:0;background:#2563eb;transition:width .2s ease}
+.modeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.modeCard{border:1px solid #e5e7eb;border-radius:16px;padding:16px;cursor:pointer;display:block}
+.modeCard:hover{background:#f8fafc}
+.modeCard input{margin-right:8px}
+.modeCard strong{display:block;margin:8px 0}
+.modeCard span{display:block;color:#64748b;line-height:1.5;font-size:14px}
+.scoreGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
+.scoreCard{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:16px;box-shadow:0 8px 22px rgba(15,23,42,.04)}
+.scoreCard span{display:block;color:#64748b;font-size:13px}
+.scoreCard strong{display:block;font-size:28px;margin:8px 0}
+.scoreCard em{display:block;color:#475569;font-style:normal;font-size:13px}
+.twoCols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.goodList li,.warnList li{margin:8px 0;line-height:1.5}
+.goodList li{color:#166534}
+.warnList li{color:#9a3412}
+.canvasGrid{display:grid;gap:20px}
+canvas{max-width:100%;border:1px solid #e5e7eb;border-radius:14px;background:white}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #e5e7eb;padding:9px 8px;text-align:left;vertical-align:top}
+th{background:#f8fafc;color:#334155;position:sticky;top:0}
+td{color:#1f2937}
+.tableWrap{overflow:auto;max-height:520px;border:1px solid #e5e7eb;border-radius:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.tabBtn.active{background:#111827;color:white;border-color:#111827}
+.reviewGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.reviewGrid label,.reviewNote{display:grid;gap:7px;color:#334155;font-size:14px;font-weight:700}
+.reviewGrid select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:9px;background:white;color:#1f2937;font:inherit}
+.reviewNote{margin-top:14px}
+.reviewNote textarea{min-height:90px;font-weight:400}
+pre{white-space:pre-wrap;background:#0f172a;color:#e5e7eb;padding:18px;border-radius:14px;line-height:1.6;max-height:600px;overflow:auto}
+code{background:#f1f5f9;padding:2px 5px;border-radius:6px}
+footer{max-width:1180px;margin:0 auto;padding:0 26px 40px;color:#64748b;line-height:1.6}
+@media(max-width:900px){
+  .scoreGrid{grid-template-columns:repeat(2,1fr)}
+  .twoCols{grid-template-columns:1fr}
+  .modeGrid{grid-template-columns:1fr}
+  .reviewGrid{grid-template-columns:1fr 1fr}
+  .topbar{display:block}
+  .layout{padding:16px}
+}
+@media(max-width:560px){
+  .scoreGrid,.reviewGrid{grid-template-columns:1fr}
+  .topbar{padding:22px}
+  .topbar h1{font-size:22px}
+}
+
+.listeningItem{display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid #e5e7eb;padding:14px 0}.listeningItem button{white-space:nowrap}.listeningItem p{margin:6px 0;line-height:1.6}
+@media(max-width:560px){.listeningItem{flex-direction:column}}

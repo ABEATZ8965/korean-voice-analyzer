@@ -1,0 +1,78 @@
+{
+  "handoff_date": "2026-12-16",
+  "baseline_application_version": "v9.8-evidence-aware",
+  "original_archive": "korean_voice_analyzer_netlify_v9_8_evidence_aware.zip",
+  "original_archive_sha256": "183339711c44c198d3a4eaa72340d96b48ba07d64727037a222ed2d1c574f486",
+  "runtime_unchanged": true,
+  "runtime_files": [
+    "COST_POLICY.txt",
+    "README.md",
+    "VERSION.txt",
+    "_headers",
+    "analyzer.worker.js",
+    "app.js",
+    "index.html",
+    "m4a.stream.worker.js",
+    "netlify.toml",
+    "styles.css"
+  ],
+  "runtime_file_hashes": [
+    {
+      "path": "COST_POLICY.txt",
+      "sha256": "51c3c7e03528f18b3639241f327b683ee8b9a51b6752bcbdff516f347b54f4e9",
+      "size_bytes": 407
+    },
+    {
+      "path": "README.md",
+      "sha256": "2c21315d94d23a4bf0bae02c15cbee728ca95a12cac5bd792fc0ef814911869e",
+      "size_bytes": 2755
+    },
+    {
+      "path": "VERSION.txt",
+      "sha256": "4a9c83da09c4f30a39b944232f0187304a67db69ad7e87262469ba16cdf92c86",
+      "size_bytes": 86
+    },
+    {
+      "path": "_headers",
+      "sha256": "4b289018f6804c818934bd53561510c3e1a7e71394e9a2e0369de2d10ce12339",
+      "size_bytes": 121
+    },
+    {
+      "path": "analyzer.worker.js",
+      "sha256": "09b61b922d6ad1ead322328daf767568602b283f1b111073ae9a151018c329b1",
+      "size_bytes": 67502
+    },
+    {
+      "path": "app.js",
+      "sha256": "20504f24164f6a948dd2ae078467237a947e204b405cd44c278c1257260951e6",
+      "size_bytes": 38418
+    },
+    {
+      "path": "index.html",
+      "sha256": "520820cf250e8691f6b9d7a2fba5b35a6c026e964d4f2f3241ba53bb87927d17",
+      "size_bytes": 10592
+    },
+    {
+      "path": "m4a.stream.worker.js",
+      "sha256": "59b9ce2141ca9762748a672206275a8c5697075cdfca9738e761396722e6321e",
+      "size_bytes": 69771
+    },
+    {
+      "path": "netlify.toml",
+      "sha256": "af891b94da1da2009c29285f394a30657e6174af17532feb33e0fcb974d8f644",
+      "size_bytes": 217
+    },
+    {
+      "path": "styles.css",
+      "sha256": "6ce94e837dd9215cf04f1508e2aab6aa549360876a6a328082e13f509bc030e9",
+      "size_bytes": 4512
+    }
+  ],
+  "additional_files": [
+    "AGENTS.md",
+    "PROJECT_HANDOFF.md",
+    "CODEX_PROMPT.md",
+    "tests/regression.test.cjs",
+    "migration-manifest.json"
+  ]
+}

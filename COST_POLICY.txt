@@ -1,0 +1,19 @@
+# 비용 정책
+
+이 배포본에는 결제 기능이 없습니다.
+
+사용하지 않는 것:
+- OpenAI API
+- Whisper API
+- 자동 전사 API
+- Netlify Functions
+- 유료 DB
+- 외부 음성 변환 서버
+- ffmpeg.wasm
+
+M4A 처리:
+- Mediabunny JavaScript 모듈
+- 브라우저 WebCodecs
+- 브라우저 내부 순차 디코딩
+
+음성 파일은 분석을 위해 외부 서버로 업로드하지 않습니다.

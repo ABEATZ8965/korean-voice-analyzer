@@ -1,2 +1,3 @@
-korean_voice_analyzer_python_v5_4_8_6_segment_evidence_context
-measured signal labels, exact per-segment pitch-evidence status and coverage, insufficient-evidence interpretation guard, report-excerpt storage notice; official scores and human-data compatibility unchanged
+v9.8-evidence-aware
+voice-rubric-v1.8-evidence-aware
+score-formula-v1.8-measured-only
